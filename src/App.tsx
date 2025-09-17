@@ -11,6 +11,7 @@ import {LinearProgress} from '@mui/material'
 // import {Grid} from '@mui/material'
 // import {Badge} from '@mui/material'
 import Item from './Item/Item.tsx'
+import {Grid} from '@mui/material'
 
 export type CartItemType ={
   id:number;
@@ -47,9 +48,17 @@ function App() {
 
   return (
     <>
-   
-    <div>Start</div>
-    <Item item={data[0]} handleAddToCart={handleAddToCart}/>
+         <Wrapper>
+        <Grid container spacing={3}>
+          {data?.map(item =>
+            <Grid item key={item.id} xs={12} sm={6} md={4} lg={3}> {/* <-- This is the key change! */}
+              <Item item={item} handleAddToCart={handleAddToCart} />
+            </Grid>
+          )}
+        </Grid>
+      </Wrapper>
+
+    {/* <Item item={data[0]} handleAddToCart={handleAddToCart}/> */}
     </>
   )
 }
