@@ -10,6 +10,7 @@ import {LinearProgress} from '@mui/material'
 //   import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 // import {Grid} from '@mui/material'
 // import {Badge} from '@mui/material'
+import Item from './Item/Item.tsx'
 
 export type CartItemType ={
   id:number;
@@ -36,16 +37,19 @@ function App() {
 
   const getTotatItems = () => null;
   
-  const handleAddToCart = () => null;
+  const handleAddToCart = (clickedItem:CartItemType) => null;
 
   const handleRemoveFromCart = () => null;
 
   if(isLoading) return <LinearProgress />;
+
   if(error) return <div>Something went wrong ... </div>
 
   return (
     <>
    
+    <div>Start</div>
+    <Item item={data[0]} handleAddToCart={handleAddToCart}/>
     </>
   )
 }
